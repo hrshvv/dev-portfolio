@@ -2,6 +2,7 @@ import type { InsightsData } from "@/lib/analytics";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { RotatingQuote } from "@/components/ui/RotatingQuote";
+import { InsightsChart } from "@/components/ui/InsightsChart";
 
 interface InsightsProps {
   data: InsightsData;
@@ -20,52 +21,6 @@ function getOrdinalSuffix(n: number): string {
     default:
       return "th";
   }
-}
-
-function buildSmoothPath(values: number[], maxValue: number): string {
-  const width = 700;
-  const padX = 10;
-  const topY = 18;
-  const bottomY = 136;
-  const usableWidth = width - padX * 2;
-  const usableHeight = bottomY - topY;
-  const safeMax = Math.max(maxValue, 1);
-
-  if (values.length === 0) {
-    return `M ${padX} ${bottomY} L ${width - padX} ${bottomY}`;
-  }
-
-  const points = values.map((val, idx) => {
-    const x =
-      values.length === 1
-        ? width / 2
-        : padX + (idx / (values.length - 1)) * usableWidth;
-    const y = bottomY - (val / safeMax) * usableHeight;
-    return { x, y };
-  });
-
-  if (points.length === 1) {
-    return `M ${padX} ${points[0].y} L ${width - padX} ${points[0].y}`;
-  }
-
-  let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i++) {
-    const p0 = points[i - 1] ?? points[i];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2] ?? p2;
-
-    const cp1x = p1.x + (p2.x - p0.x) / 6;
-    const cp1y = Math.max(topY, Math.min(bottomY, p1.y + (p2.y - p0.y) / 6));
-    const cp2x = p2.x - (p3.x - p1.x) / 6;
-    const cp2y = Math.max(topY, Math.min(bottomY, p2.y - (p3.y - p1.y) / 6));
-
-    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(
-      1
-    )} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-  }
-
-  return d;
 }
 
 function ChangeBadge({ pct }: { pct: number | null }) {
@@ -87,13 +42,6 @@ function ChangeBadge({ pct }: { pct: number | null }) {
 }
 
 export function Insights({ data }: InsightsProps) {
-  const viewValues = data.series.map((d) => d.views);
-  const visitorValues = data.series.map((d) => d.visitors);
-  const maxY = Math.max(...viewValues, ...visitorValues, 1);
-
-  const viewsPath = buildSmoothPath(viewValues, maxY);
-  const visitorsPath = buildSmoothPath(visitorValues, maxY);
-
   return (
     <MotionSection
       id="insights"
@@ -145,30 +93,7 @@ export function Insights({ data }: InsightsProps) {
         </div>
 
         {/* Smooth Dual-Line SVG Chart */}
-        <div className="mt-3 h-40 w-full">
-          <svg
-            viewBox="0 0 700 150"
-            preserveAspectRatio="none"
-            aria-label="Visitors and views over the last 7 days"
-            className="h-full w-full overflow-visible"
-            fill="none"
-          >
-            {/* Views Line */}
-            <path
-              d={viewsPath}
-              className="stroke-zinc-900 dark:stroke-zinc-50"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            {/* Visitors Line (Blue) */}
-            <path
-              d={visitorsPath}
-              stroke="#3b82f6"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
+        <InsightsChart series={data.series} />
       </div>
 
       {/* Quote + Visitor Counter Card */}

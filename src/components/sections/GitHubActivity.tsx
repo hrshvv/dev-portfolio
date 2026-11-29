@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from "react";
 import type { ContributionDay, GitHubActivityData } from "@/lib/github";
 import { MotionSection } from "@/components/ui/MotionSection";
 
@@ -50,13 +53,43 @@ function getMonthLabels(weeks: ContributionDay[][]): string[] {
   });
 }
 
+function formatContributionDate(dateStr: string): string {
+  const date = new Date(dateStr + "T00:00:00");
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 export function GitHubActivity({ data }: GitHubActivityProps) {
   const weeks = groupIntoWeeks(data.days);
   const monthLabels = getMonthLabels(weeks);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [tooltip, setTooltip] = useState<{
+    day: ContributionDay;
+    x: number;
+    y: number;
+  } | null>(null);
 
   const firstYear = data.days[0]?.date.slice(0, 4) ?? "";
   const lastYear = data.days[data.days.length - 1]?.date.slice(2, 4) ?? "";
   const yearRange = firstYear && lastYear ? `${firstYear}–${lastYear}` : "";
+
+  function handleSquareEnter(
+    day: ContributionDay,
+    target: HTMLDivElement
+  ) {
+    const container = containerRef.current;
+    if (!container) return;
+    const containerRect = container.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    setTooltip({
+      day,
+      x: targetRect.left - containerRect.left + targetRect.width / 2,
+      y: targetRect.top - containerRect.top,
+    });
+  }
 
   return (
     <MotionSection className="pb-16">
@@ -76,58 +109,90 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
       </div>
 
       {/* Borderless Heatmap Directly on Page Grid */}
-      <div className="overflow-x-auto pb-1">
-        <div className="min-w-[650px]">
-          {/* Month Labels */}
-          <div className="mb-2 flex pl-8">
-            {weeks.map((_, idx) => (
-              <div
-                key={idx}
-                className="flex-1 text-[11px] text-zinc-500 dark:text-zinc-400"
-              >
-                {monthLabels[idx]}
-              </div>
-            ))}
+      <div ref={containerRef} className="relative">
+        {tooltip && (
+          <div
+            role="tooltip"
+            style={{ left: tooltip.x, top: tooltip.y }}
+            className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-[calc(100%+8px)] whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-zinc-900 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+          >
+            <span className="font-semibold">
+              {tooltip.day.count === 0
+                ? "No contributions"
+                : `${tooltip.day.count} contribution${
+                    tooltip.day.count === 1 ? "" : "s"
+                  }`}
+            </span>{" "}
+            <span className="text-zinc-500 dark:text-zinc-400">
+              on {formatContributionDate(tooltip.day.date)}
+            </span>
           </div>
+        )}
 
-          {/* Weekday Labels + 7-Row Grid */}
-          <div className="flex items-stretch gap-2">
-            {/* 7-row weekday rail so Mon, Wed, Fri align with rows 1, 3, 5 */}
-            <div className="grid w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-500 dark:text-zinc-400">
-              <span />
-              <span className="flex items-center">Mon</span>
-              <span />
-              <span className="flex items-center">Wed</span>
-              <span />
-              <span className="flex items-center">Fri</span>
-              <span />
-            </div>
-
-            {/* Contribution Squares with Subtle Left Fade */}
-            <div
-              className="grid flex-1 grid-flow-col gap-[3px]"
-              style={{
-                maskImage:
-                  "linear-gradient(to right, transparent 0px, black 22px, black 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0px, black 22px, black 100%)",
-              }}
-            >
-              {weeks.map((week, wIdx) => (
-                <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
-                  {week.map((day) => (
-                    <div
-                      key={day.date}
-                      title={`${day.count} contribution${
-                        day.count === 1 ? "" : "s"
-                      } on ${day.date}`}
-                      className={`h-[10px] w-[10px] rounded-[2.5px] ${
-                        LEVEL_CLASSES[day.level]
-                      }`}
-                    />
-                  ))}
+        <div
+          className="overflow-x-auto pb-1"
+          onMouseLeave={() => setTooltip(null)}
+        >
+          <div className="min-w-[650px]">
+            {/* Month Labels */}
+            <div className="mb-2 flex pl-8">
+              {weeks.map((_, idx) => (
+                <div
+                  key={idx}
+                  className="flex-1 text-[11px] text-zinc-500 dark:text-zinc-400"
+                >
+                  {monthLabels[idx]}
                 </div>
               ))}
+            </div>
+
+            {/* Weekday Labels + 7-Row Grid */}
+            <div className="flex items-stretch gap-2">
+              {/* 7-row weekday rail so Mon, Wed, Fri align with rows 1, 3, 5 */}
+              <div className="grid w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-500 dark:text-zinc-400">
+                <span />
+                <span className="flex items-center">Mon</span>
+                <span />
+                <span className="flex items-center">Wed</span>
+                <span />
+                <span className="flex items-center">Fri</span>
+                <span />
+              </div>
+
+              {/* Contribution Squares with Subtle Left Fade */}
+              <div
+                className="grid flex-1 grid-flow-col gap-[3px]"
+                style={{
+                  maskImage:
+                    "linear-gradient(to right, transparent 0px, black 22px, black 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0px, black 22px, black 100%)",
+                }}
+              >
+                {weeks.map((week, wIdx) => (
+                  <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                    {week.map((day) => (
+                      <div
+                        key={day.date}
+                        tabIndex={0}
+                        aria-label={`${day.count} contribution${
+                          day.count === 1 ? "" : "s"
+                        } on ${formatContributionDate(day.date)}`}
+                        onMouseEnter={(e) =>
+                          handleSquareEnter(day, e.currentTarget)
+                        }
+                        onFocus={(e) =>
+                          handleSquareEnter(day, e.currentTarget)
+                        }
+                        onBlur={() => setTooltip(null)}
+                        className={`relative h-[10px] w-[10px] cursor-pointer rounded-[2.5px] transition-all duration-150 hover:z-10 hover:scale-125 hover:ring-2 hover:ring-zinc-900/35 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:hover:ring-white/45 ${
+                          LEVEL_CLASSES[day.level]
+                        }`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
