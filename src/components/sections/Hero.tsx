@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -12,9 +11,9 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Terminal,
 } from "lucide-react";
 import { profile, type SocialLink } from "@/data/profile";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 
 const FootballBanner = dynamic(
   () =>
@@ -214,36 +213,29 @@ export function Hero() {
       {/* Icon-only Social & Quick Links Row */}
       <div className="mt-6 flex items-center gap-4">
         {profile.socials.map((social) => (
+          <LinkPreview key={social.label} kind={social.icon}>
+            <a
+              href={social.href}
+              target={social.icon === "mail" ? undefined : "_blank"}
+              rel={social.icon === "mail" ? undefined : "noopener noreferrer"}
+              aria-label={social.label}
+              className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <SocialIcon icon={social.icon} />
+            </a>
+          </LinkPreview>
+        ))}
+        <LinkPreview kind="resume">
           <a
-            key={social.label}
-            href={social.href}
-            target={social.icon === "mail" ? undefined : "_blank"}
-            rel={social.icon === "mail" ? undefined : "noopener noreferrer"}
-            aria-label={social.label}
-            title={social.label}
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Resume"
             className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
-            <SocialIcon icon={social.icon} />
+            <FileText className="h-4 w-4" />
           </a>
-        ))}
-        <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Resume"
-          title="Resume"
-          className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          <FileText className="h-4 w-4" />
-        </a>
-        <Link
-          href="/blog"
-          aria-label="Technical Blog"
-          title="Technical Blog"
-          className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          <Terminal className="h-4 w-4" />
-        </Link>
+        </LinkPreview>
       </div>
     </motion.section>
   );
