@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { profile } from "@/data/profile";
 import { getGitHubActivity } from "@/lib/github";
+import { getInsightsData } from "@/lib/analytics";
 import { Hero } from "@/components/sections/Hero";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
 import { GitHubActivity } from "@/components/sections/GitHubActivity";
@@ -28,6 +29,20 @@ function GitHubActivitySkeleton() {
   );
 }
 
+async function InsightsSection() {
+  const insightsData = await getInsightsData();
+  return <Insights data={insightsData} />;
+}
+
+function InsightsSkeleton() {
+  return (
+    <section className="border-t border-zinc-800/60 py-14" aria-hidden="true">
+      <div className="mb-8 h-6 w-28 animate-pulse rounded bg-zinc-800/80" />
+      <div className="h-72 w-full animate-pulse rounded-2xl bg-zinc-900/40" />
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
@@ -43,7 +58,9 @@ export default function HomePage() {
       <Experience />
       <Certifications />
       <Contact />
-      <Insights />
+      <Suspense fallback={<InsightsSkeleton />}>
+        <InsightsSection />
+      </Suspense>
     </>
   );
 }

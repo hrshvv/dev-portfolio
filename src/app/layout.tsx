@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { PageViewTracker } from "@/components/ui/PageViewTracker";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,6 +47,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="relative flex min-h-screen flex-col text-zinc-50 antialiased">
         <SmoothScroll />
+        <PageViewTracker />
         <div
           aria-hidden="true"
           className="bg-grid pointer-events-none fixed inset-0 -z-10"
