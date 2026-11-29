@@ -71,7 +71,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-zinc-800/60 bg-zinc-950/80 backdrop-blur-md">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6"
+        className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6"
       >
         <Link
           href="/"

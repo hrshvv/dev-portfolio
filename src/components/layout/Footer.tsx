@@ -62,7 +62,7 @@ export function Footer() {
 
   return (
     <footer className="relative mt-10 border-t border-zinc-800/60">
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
         {/* Left: Copyright & Tagline */}
         <div className="space-y-1.5 text-center font-mono text-xs sm:text-left">
           <p className="text-zinc-300">
