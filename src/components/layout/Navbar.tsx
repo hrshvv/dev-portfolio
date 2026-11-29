@@ -1,25 +1,64 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/profile";
 
-const navLinks = [
+const primaryLinks = [
+  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Certifications", href: "/certifications" },
   { label: "Experience", href: "/experience" },
-  { label: "About", href: "/about" },
+];
+
+const moreLinks = [
+  { label: "Certifications", href: "/certifications", external: false },
+  { label: "Leadership", href: "/leadership", external: false },
+  { label: "Resume", href: profile.resumeUrl, external: true },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const pathname = usePathname();
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  const isMoreActive = moreLinks.some(
+    (item) => !item.external && pathname === item.href
+  );
+
+  useEffect(() => {
+    setMoreOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handleClickOutside(e: globalThis.MouseEvent) {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   function handleConnectClick(e: MouseEvent<HTMLAnchorElement>) {
     setMobileOpen(false);
+    setMoreOpen(false);
     if (pathname === "/") {
       e.preventDefault();
       document
@@ -43,7 +82,7 @@ export function Navbar() {
 
         {/* Desktop Links */}
         <div className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
+          {primaryLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -56,6 +95,66 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+
+          {/* More Dropdown */}
+          <div ref={moreRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 text-sm transition-colors ${
+                isMoreActive || moreOpen
+                  ? "font-medium text-zinc-100"
+                  : "text-zinc-400 hover:text-zinc-100"
+              }`}
+            >
+              <span>More</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  moreOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {moreOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-3 w-44 rounded-xl border border-zinc-800/90 bg-zinc-950/95 p-1.5 shadow-xl backdrop-blur-md"
+              >
+                {moreLinks.map((item) =>
+                  item.external ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      role="menuitem"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      role="menuitem"
+                      onClick={() => setMoreOpen(false)}
+                      className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                        pathname === item.href
+                          ? "bg-zinc-900 font-medium text-zinc-100"
+                          : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
+              </div>
+            )}
+          </div>
 
           <div className="flex items-center gap-2.5">
             <Link
@@ -113,7 +212,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-zinc-800/60 bg-zinc-950 px-6 py-4 md:hidden">
           <div className="flex flex-col space-y-3">
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -127,6 +226,43 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+
+            <div className="border-t border-zinc-800/60 pt-3">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+                More
+              </p>
+              <div className="flex flex-col space-y-2.5 pl-1">
+                {moreLinks.map((item) =>
+                  item.external ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-white"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`text-sm transition-colors ${
+                        pathname === item.href
+                          ? "font-medium text-white"
+                          : "text-zinc-300 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
+              </div>
+            </div>
+
             <Link
               href="/#contact"
               onClick={handleConnectClick}
