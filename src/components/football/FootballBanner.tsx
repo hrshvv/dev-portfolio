@@ -160,8 +160,8 @@ export function FootballBanner() {
         {!open && <PixelPitch demo />}
 
         {/* Subtle CRT-ish overlays */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/40 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.05)_0,rgba(255,255,255,0.05)_1px,transparent_1px,transparent_5px)]" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-950/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.05)_0,rgba(255,255,255,0.05)_1px,transparent_1px,transparent_5px)] opacity-20" />
 
         <button
           ref={triggerRef}
@@ -318,7 +318,7 @@ function GameModal({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-sm"
+      className="fixed inset-0 z-9999 flex items-center justify-center bg-black/95 backdrop-blur-sm"
       style={{ touchAction: "none", padding: PAD }}
       data-lenis-prevent
       initial={{ opacity: 0 }}

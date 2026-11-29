@@ -78,7 +78,7 @@ export function Footer() {
         {/* Right: Peeking Cat + 4 Rounded-Square Icon Boxes */}
         <div className="relative flex items-center gap-2">
           {/* Peeking Cat sitting on top of footer border */}
-          <div className="pointer-events-auto absolute -top-[88px] left-1/2 -translate-x-1/2 sm:-top-[88px]">
+          <div className="pointer-events-auto absolute -top-22 left-1/2 -translate-x-1/2">
             <PeekingCat />
           </div>
 
