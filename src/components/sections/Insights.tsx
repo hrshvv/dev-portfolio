@@ -1,6 +1,7 @@
 import type { InsightsData } from "@/lib/analytics";
 import { MotionSection } from "@/components/ui/MotionSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RotatingQuote } from "@/components/ui/RotatingQuote";
 
 interface InsightsProps {
   data: InsightsData;
@@ -167,21 +168,7 @@ export function Insights({ data }: InsightsProps) {
 
       {/* Quote + Visitor Counter Card */}
       <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/20 md:grid-cols-[1fr_240px]">
-        <div className="p-6 sm:p-7">
-          <span
-            aria-hidden="true"
-            className="mb-3 block font-serif text-3xl leading-none text-zinc-500"
-          >
-            &ldquo;
-          </span>
-          <blockquote className="text-base font-semibold leading-relaxed text-zinc-100">
-            We are what we repeatedly do. Excellence, then, is not an act, but a
-            habit.
-          </blockquote>
-          <p className="mt-4 text-right text-xs text-zinc-400">
-            — Will Durant
-          </p>
-        </div>
+        <RotatingQuote />
 
         <div className="flex items-center justify-center border-t border-zinc-800/80 p-6 md:border-t-0 md:border-l">
           <p className="text-sm text-zinc-400">
