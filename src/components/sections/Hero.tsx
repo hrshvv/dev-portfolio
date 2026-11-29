@@ -116,8 +116,8 @@ export function Hero() {
             <div
               className={`flex h-full w-full items-center justify-center font-mono text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
                 avatarAlt
-                  ? "bg-gradient-to-br from-emerald-500/20 via-zinc-900 to-sky-500/20 text-emerald-300"
-                  : "bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-950 text-zinc-100"
+                  ? "bg-linear-to-br from-emerald-500/20 via-zinc-900 to-sky-500/20 text-emerald-300"
+                  : "bg-linear-to-br from-zinc-800 via-zinc-900 to-zinc-950 text-zinc-100"
               }`}
             >
               {avatarAlt ? "</>" : initials}
