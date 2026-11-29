@@ -10,7 +10,7 @@ export function CertificationCard({ cert }: CertificationCardProps) {
   return (
     <div className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/20 transition-colors hover:border-zinc-700 hover:bg-zinc-900/40">
       {cert.image && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-800/70 bg-zinc-950">
+        <div className="relative aspect-4/3 w-full overflow-hidden border-b border-zinc-800/70 bg-zinc-950">
           <Image
             src={cert.image}
             alt={cert.title}
