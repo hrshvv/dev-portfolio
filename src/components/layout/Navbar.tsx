@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useTheme } from "@/components/ui/ThemeProvider";
 
@@ -25,6 +25,24 @@ export function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const pathname = usePathname();
   const moreRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function openMore() {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setMoreOpen(true);
+  }
+
+  function scheduleCloseMore() {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = setTimeout(() => {
+      setMoreOpen(false);
+    }, 120);
+  }
 
   const isMoreActive = moreLinks.some(
     (item) => !item.external && pathname === item.href
@@ -98,7 +116,12 @@ export function Navbar() {
           ))}
 
           {/* More Dropdown */}
-          <div ref={moreRef} className="relative">
+          <div
+            ref={moreRef}
+            className="relative"
+            onMouseEnter={openMore}
+            onMouseLeave={scheduleCloseMore}
+          >
             <button
               type="button"
               onClick={() => setMoreOpen((prev) => !prev)}
@@ -119,40 +142,41 @@ export function Navbar() {
             </button>
 
             {moreOpen && (
-              <div
-                role="menu"
-                className="absolute right-0 mt-3 w-44 rounded-2xl border border-zinc-200/90 bg-white/90 p-1.5 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/65 dark:shadow-2xl dark:ring-white/5"
-              >
-                {moreLinks.map((item) =>
-                  item.external ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      role="menuitem"
-                      onClick={() => setMoreOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      role="menuitem"
-                      onClick={() => setMoreOpen(false)}
-                      className={`block rounded-xl px-3.5 py-2 text-sm transition-colors ${
-                        pathname === item.href
-                          ? "bg-zinc-100 font-medium text-zinc-950 dark:bg-white/10 dark:text-white"
-                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                )}
+              <div className="absolute right-0 top-full pt-3">
+                <div
+                  role="menu"
+                  className="w-44 rounded-2xl border border-zinc-200/90 bg-white/90 p-1.5 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/65 dark:shadow-2xl dark:ring-white/5"
+                >
+                  {moreLinks.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        role="menuitem"
+                        onClick={() => setMoreOpen(false)}
+                        className="block rounded-xl px-3.5 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setMoreOpen(false)}
+                        className={`block rounded-xl px-3.5 py-2 text-sm transition-colors ${
+                          pathname === item.href
+                            ? "bg-zinc-100 font-medium text-zinc-950 dark:bg-white/10 dark:text-white"
+                            : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                </div>
               </div>
             )}
           </div>
@@ -241,10 +265,9 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center gap-1 text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+                      className="text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                     >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+                      {item.label}
                     </a>
                   ) : (
                     <Link
