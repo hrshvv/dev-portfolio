@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { PageViewTracker } from "@/components/ui/PageViewTracker";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
+import { OnekoCat } from "@/components/ui/OnekoCat";
 import "./globals.css";
 
 const inter = Inter({
@@ -72,6 +73,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll />
           <PageViewTracker />
+          <OnekoCat />
           <div
             aria-hidden="true"
             className="bg-grid pointer-events-none fixed inset-0 -z-10"
