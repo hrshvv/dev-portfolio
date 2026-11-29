@@ -213,7 +213,11 @@ export function Hero() {
       {/* Icon-only Social & Quick Links Row */}
       <div className="mt-6 flex items-center gap-4">
         {profile.socials.map((social) => (
-          <LinkPreview key={social.label} kind={social.icon}>
+          <LinkPreview
+            key={social.label}
+            kind={social.icon}
+            imageSrc={social.previewImage}
+          >
             <a
               href={social.href}
               target={social.icon === "mail" ? undefined : "_blank"}

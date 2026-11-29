@@ -2,6 +2,7 @@ export interface SocialLink {
   label: string;
   href: string;
   icon: "github" | "linkedin" | "twitter" | "mail";
+  previewImage?: string;
 }
 
 export interface Track {

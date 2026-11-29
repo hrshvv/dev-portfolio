@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import {
   motion,
   useMotionValue,
@@ -19,9 +19,19 @@ export type PreviewKind =
 
 interface LinkPreviewProps {
   kind: PreviewKind;
+  imageSrc?: string;
   align?: "left" | "center" | "right";
   children: ReactNode;
 }
+
+const DEFAULT_PREVIEW_IMAGES: Record<PreviewKind, string> = {
+  twitter: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1795971158/Screenshot_2026-11-29_222154_qzyzxa.png",
+  github: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1795971240/Screenshot_2026-11-29_222349_ziuixt.png",
+  linkedin: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1795971191/Screenshot_2026-11-29_222254_uwlrao.png",
+  mail: "/images/previews/mail.svg",
+  resume: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1795971293/Screenshot_2026-11-29_222440_v0o9t1.png",
+  home: "/images/previews/home.png",
+};
 
 const initials = profile.name
   .split(" ")
@@ -229,11 +239,15 @@ function MiniMockup({ kind }: { kind: PreviewKind }) {
 
 export function LinkPreview({
   kind,
+  imageSrc,
   align = "center",
   children,
 }: LinkPreviewProps) {
   const { title, subtitle } = getPreviewMeta(kind);
   const shouldReduceMotion = useReducedMotion();
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const resolvedImageSrc = imageSrc ?? DEFAULT_PREVIEW_IMAGES[kind];
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -277,8 +291,17 @@ export function LinkPreview({
           style={shouldReduceMotion ? undefined : { x: springX, y: springY }}
           className="rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-2xl ring-1 ring-black/5 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-white/10"
         >
-          <div className="h-24 w-full overflow-hidden rounded-xl border border-zinc-200/80 dark:border-zinc-800">
-            <MiniMockup kind={kind} />
+          <div className="relative h-24 w-full overflow-hidden rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+            {resolvedImageSrc && !imgFailed ? (
+              <img
+                src={resolvedImageSrc}
+                alt={title}
+                onError={() => setImgFailed(true)}
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <MiniMockup kind={kind} />
+            )}
           </div>
           <div className="px-2 pt-2 pb-1">
             <p className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
