@@ -21,10 +21,10 @@ function GitHubActivitySkeleton() {
   return (
     <section className="pb-16" aria-hidden="true">
       <div className="mb-4 flex items-center justify-between">
-        <div className="h-3.5 w-28 animate-pulse rounded bg-zinc-800/80" />
-        <div className="h-3.5 w-16 animate-pulse rounded bg-zinc-800/80" />
+        <div className="h-3.5 w-28 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800/80" />
+        <div className="h-3.5 w-16 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800/80" />
       </div>
-      <div className="h-28 w-full animate-pulse rounded-lg bg-zinc-900/40" />
+      <div className="h-28 w-full animate-pulse rounded-lg bg-zinc-200/60 dark:bg-zinc-900/40" />
     </section>
   );
 }
@@ -36,9 +36,9 @@ async function InsightsSection() {
 
 function InsightsSkeleton() {
   return (
-    <section className="border-t border-zinc-800/60 py-14" aria-hidden="true">
-      <div className="mb-8 h-6 w-28 animate-pulse rounded bg-zinc-800/80" />
-      <div className="h-72 w-full animate-pulse rounded-2xl bg-zinc-900/40" />
+    <section className="border-t border-zinc-200/80 py-14 dark:border-zinc-800/60" aria-hidden="true">
+      <div className="mb-8 h-6 w-28 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800/80" />
+      <div className="h-72 w-full animate-pulse rounded-2xl bg-zinc-200/60 dark:bg-zinc-900/40" />
     </section>
   );
 }

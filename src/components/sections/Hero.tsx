@@ -26,7 +26,7 @@ const FootballBanner = dynamic(
     loading: () => (
       <div
         aria-hidden="true"
-        className="h-40 w-full rounded-xl border border-zinc-800/80 bg-neutral-950 sm:h-48"
+        className="h-40 w-full rounded-xl border border-zinc-200 bg-zinc-100 sm:h-48 dark:border-zinc-800/80 dark:bg-neutral-950"
       />
     ),
   }
@@ -111,13 +111,13 @@ export function Hero() {
             type="button"
             onClick={() => setAvatarAlt((prev) => !prev)}
             aria-label="Toggle avatar style"
-            className="group relative -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-zinc-950 bg-zinc-900 shadow-lg transition-transform hover:scale-[1.02] active:scale-95 sm:-mt-14 sm:h-28 sm:w-28"
+            className="group relative -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg transition-transform hover:scale-[1.02] active:scale-95 sm:-mt-14 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900"
           >
             <div
               className={`flex h-full w-full items-center justify-center font-mono text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
                 avatarAlt
-                  ? "bg-linear-to-br from-emerald-500/20 via-zinc-900 to-sky-500/20 text-emerald-300"
-                  : "bg-linear-to-br from-zinc-800 via-zinc-900 to-zinc-950 text-zinc-100"
+                  ? "bg-linear-to-br from-emerald-500/20 via-zinc-100 to-sky-500/20 text-emerald-700 dark:via-zinc-900 dark:text-emerald-300"
+                  : "bg-linear-to-br from-zinc-200 via-zinc-100 to-white text-zinc-900 dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-100"
               }`}
             >
               {avatarAlt ? "</>" : initials}
@@ -125,10 +125,10 @@ export function Hero() {
           </button>
 
           {/* Curved Arrow + "click me!" */}
-          <div className="mb-2 hidden items-center gap-1.5 text-zinc-500 sm:flex">
+          <div className="mb-2 hidden items-center gap-1.5 text-zinc-400 sm:flex dark:text-zinc-500">
             <svg
               viewBox="0 0 36 20"
-              className="h-4 w-7 text-zinc-500"
+              className="h-4 w-7 text-zinc-400 dark:text-zinc-500"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.4"
@@ -138,7 +138,7 @@ export function Hero() {
               <path d="M34 14C24 14 14 12 4 6" />
               <path d="M9 4L3 6l3 5" />
             </svg>
-            <span className="font-mono text-[11px] italic text-zinc-400">
+            <span className="font-mono text-[11px] italic text-zinc-500 dark:text-zinc-400">
               {avatarAlt ? "nice!" : "click me!"}
             </span>
           </div>
@@ -146,25 +146,25 @@ export function Hero() {
 
         {/* Live Local Time */}
         <div className="mb-2 flex flex-col items-end gap-1">
-          <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400">
-            <MapPin className="h-3.5 w-3.5 text-zinc-500" />
+          <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            <MapPin className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
             <span>{timeString || "--:--:--"}</span>
-            <span className="text-zinc-600">·</span>
+            <span className="text-zinc-400 dark:text-zinc-600">·</span>
             <span className="text-zinc-500">local time</span>
           </div>
-          <span className="h-0.5 w-3 rounded-full bg-zinc-700" />
+          <span className="h-0.5 w-3 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         </div>
       </div>
 
       {/* Name + Verified Badge + Role */}
       <div className="mt-5">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
             {profile.name}
           </h1>
           <VerifiedBadge />
         </div>
-        <p className="mt-0.5 text-sm text-zinc-400 sm:text-base">
+        <p className="mt-0.5 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
           {profile.role}
         </p>
       </div>
@@ -175,7 +175,7 @@ export function Hero() {
           href={profile.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-xs font-medium text-zinc-950 transition-colors hover:bg-white sm:text-sm"
+          className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-50 transition-colors hover:bg-zinc-800 sm:text-sm dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
         >
           <FileText className="h-3.5 w-3.5" />
           <span>Resume</span>
@@ -189,22 +189,22 @@ export function Hero() {
               .getElementById("contact")
               ?.scrollIntoView({ behavior: "smooth", block: "center" });
           }}
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-800 sm:text-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 sm:text-sm dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
         >
-          <MessageCircle className="h-3.5 w-3.5 text-zinc-400" />
+          <MessageCircle className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
           <span>Let&apos;s Talk</span>
         </a>
       </div>
 
       {/* Bio Paragraph + More about me */}
       <div className="mt-6 max-w-2xl space-y-3">
-        <p className="text-base leading-relaxed text-zinc-400 sm:text-lg">
+        <p className="text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
           {profile.tagline}
         </p>
 
         <a
           href="#about"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 transition-colors hover:text-white"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-800 transition-colors hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white"
         >
           <span>More about me</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -221,7 +221,7 @@ export function Hero() {
             rel={social.icon === "mail" ? undefined : "noopener noreferrer"}
             aria-label={social.label}
             title={social.label}
-            className="text-zinc-400 transition-colors hover:text-zinc-100"
+            className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <SocialIcon icon={social.icon} />
           </a>
@@ -232,7 +232,7 @@ export function Hero() {
           rel="noopener noreferrer"
           aria-label="Resume"
           title="Resume"
-          className="text-zinc-400 transition-colors hover:text-zinc-100"
+          className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
         >
           <FileText className="h-4 w-4" />
         </a>
@@ -240,7 +240,7 @@ export function Hero() {
           href="/blog"
           aria-label="Technical Blog"
           title="Technical Blog"
-          className="text-zinc-400 transition-colors hover:text-zinc-100"
+          className="text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
         >
           <Terminal className="h-4 w-4" />
         </Link>

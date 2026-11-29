@@ -57,7 +57,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
   }
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-800/80 bg-zinc-900/20 px-6 py-5 sm:py-6">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white/80 px-6 py-5 sm:py-6 dark:border-zinc-800/80 dark:bg-zinc-900/20">
       {currentTrack.src && (
         <audio
           ref={audioRef}
@@ -120,12 +120,12 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
                 isPlaying ? "animate-pulse bg-[#1db954]" : "bg-zinc-500"
               }`}
             />
-            <span className="text-xs text-zinc-400">Favorite</span>
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">Favorite</span>
           </div>
-          <p className="truncate text-base font-semibold text-zinc-100">
+          <p className="truncate text-base font-semibold text-zinc-900 dark:text-zinc-100">
             {currentTrack.title}
           </p>
-          <p className="truncate text-sm text-zinc-400">
+          <p className="truncate text-sm text-zinc-600 dark:text-zinc-400">
             {currentTrack.artist}
           </p>
         </div>
@@ -135,7 +135,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
       <div className="flex shrink-0 items-center gap-2.5">
         <div className="group relative">
           {!isPlaying && (
-            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs font-medium text-zinc-200 opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
               Play
             </span>
           )}
@@ -209,7 +209,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
           onClick={handleNext}
           aria-label="Next track"
           title="Next track"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-800 bg-zinc-900/50 text-zinc-300 transition-colors duration-200 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition-colors duration-200 hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-white"
         >
           <SkipForward className="h-4 w-4" />
         </button>

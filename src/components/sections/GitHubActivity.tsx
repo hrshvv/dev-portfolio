@@ -6,11 +6,11 @@ interface GitHubActivityProps {
 }
 
 const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "bg-zinc-800/80",
-  1: "bg-[#0e4429]",
-  2: "bg-[#006d32]",
-  3: "bg-[#26a641]",
-  4: "bg-[#39d353]",
+  0: "bg-zinc-200 dark:bg-zinc-800/80",
+  1: "bg-[#9be9a8] dark:bg-[#0e4429]",
+  2: "bg-[#40c463] dark:bg-[#006d32]",
+  3: "bg-[#30a14e] dark:bg-[#26a641]",
+  4: "bg-[#216e39] dark:bg-[#39d353]",
 };
 
 const MONTH_NAMES = [
@@ -62,14 +62,14 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
     <MotionSection className="pb-16">
       {/* Header Row */}
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
           GitHub Activity
         </h2>
         <a
           href={`https://github.com/${data.username}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-zinc-400 transition-colors hover:text-zinc-200"
+          className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
         >
           @{data.username}
         </a>
@@ -83,7 +83,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
             {weeks.map((_, idx) => (
               <div
                 key={idx}
-                className="flex-1 text-[11px] text-zinc-400"
+                className="flex-1 text-[11px] text-zinc-500 dark:text-zinc-400"
               >
                 {monthLabels[idx]}
               </div>
@@ -93,7 +93,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
           {/* Weekday Labels + 7-Row Grid */}
           <div className="flex items-stretch gap-2">
             {/* 7-row weekday rail so Mon, Wed, Fri align with rows 1, 3, 5 */}
-            <div className="grid w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-400">
+            <div className="grid w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-500 dark:text-zinc-400">
               <span />
               <span className="flex items-center">Mon</span>
               <span />
@@ -134,9 +134,9 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
       </div>
 
       {/* Footer Row */}
-      <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+      <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
         <span>
-          <strong className="font-semibold text-zinc-200">
+          <strong className="font-semibold text-zinc-900 dark:text-zinc-200">
             {data.totalContributions}
           </strong>{" "}
           Contributions{yearRange ? ` · ${yearRange}` : ""}

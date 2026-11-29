@@ -34,11 +34,11 @@ export function RotatingQuote() {
         }
       }}
       aria-label="Inspirational quote, click to show next quote"
-      className="cursor-pointer p-6 transition-colors hover:bg-zinc-900/30 sm:p-7"
+      className="cursor-pointer p-6 transition-colors hover:bg-zinc-100/70 sm:p-7 dark:hover:bg-zinc-900/30"
     >
       <span
         aria-hidden="true"
-        className="mb-3 block font-serif text-3xl leading-none text-zinc-500"
+        className="mb-3 block font-serif text-3xl leading-none text-zinc-400 dark:text-zinc-500"
       >
         &ldquo;
       </span>
@@ -46,10 +46,10 @@ export function RotatingQuote() {
       <div className="min-h-[4.5rem]">
         {shouldReduceMotion ? (
           <div>
-            <blockquote className="text-base font-semibold leading-relaxed text-zinc-100">
+            <blockquote className="text-base font-semibold leading-relaxed text-zinc-900 dark:text-zinc-100">
               {current.text}
             </blockquote>
-            <p className="mt-4 text-right text-xs text-zinc-400">
+            <p className="mt-4 text-right text-xs text-zinc-500 dark:text-zinc-400">
               — {current.author}
             </p>
           </div>
@@ -62,10 +62,10 @@ export function RotatingQuote() {
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <blockquote className="text-base font-semibold leading-relaxed text-zinc-100">
+              <blockquote className="text-base font-semibold leading-relaxed text-zinc-900 dark:text-zinc-100">
                 {current.text}
               </blockquote>
-              <p className="mt-4 text-right text-xs text-zinc-400">
+              <p className="mt-4 text-right text-xs text-zinc-500 dark:text-zinc-400">
                 — {current.author}
               </p>
             </motion.div>

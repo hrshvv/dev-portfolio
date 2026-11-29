@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { PageViewTracker } from "@/components/ui/PageViewTracker";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,23 +39,49 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var theme = localStorage.getItem('theme');
+    if (theme === 'light') {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    } else {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="relative flex min-h-screen flex-col text-zinc-50 antialiased">
-        <SmoothScroll />
-        <PageViewTracker />
-        <div
-          aria-hidden="true"
-          className="bg-grid pointer-events-none fixed inset-0 -z-10"
-        />
-        <Navbar />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-6">{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="relative flex min-h-screen flex-col text-zinc-900 antialiased dark:text-zinc-50">
+        <ThemeProvider>
+          <SmoothScroll />
+          <PageViewTracker />
+          <div
+            aria-hidden="true"
+            className="bg-grid pointer-events-none fixed inset-0 -z-10"
+          />
+          <Navbar />
+          <main className="mx-auto w-full max-w-3xl flex-1 px-6">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -45,24 +45,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <article className="py-14 sm:py-16">
       <Link
         href="/blog"
-        className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-100"
+        className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>All articles</span>
       </Link>
 
-      <header className="mb-10 border-b border-zinc-800/60 pb-8">
+      <header className="mb-10 border-b border-zinc-200/80 pb-8 dark:border-zinc-800/60">
         <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-500">
           <time dateTime={post.date}>{post.date}</time>
           <span>·</span>
           <span>{post.readingTime}</span>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-4xl sm:leading-tight">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-4xl sm:leading-tight dark:text-zinc-50">
           {post.title}
         </h1>
 
-        <p className="mt-3 text-base text-zinc-400">{post.summary}</p>
+        <p className="mt-3 text-base text-zinc-600 dark:text-zinc-400">
+          {post.summary}
+        </p>
 
         {post.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -73,7 +75,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         )}
       </header>
 
-      <div className="prose prose-invert prose-zinc max-w-none prose-headings:tracking-tight prose-a:text-zinc-200 prose-a:underline-offset-4 hover:prose-a:text-white prose-code:text-zinc-200 prose-pre:border prose-pre:border-zinc-800 prose-pre:bg-zinc-950">
+      <div className="prose prose-zinc dark:prose-invert max-w-none prose-headings:tracking-tight prose-a:text-zinc-900 dark:prose-a:text-zinc-200 prose-a:underline-offset-4 hover:prose-a:text-zinc-950 dark:hover:prose-a:text-white prose-code:text-zinc-900 dark:prose-code:text-zinc-200 prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-zinc-800 prose-pre:bg-zinc-100 dark:prose-pre:bg-zinc-950">
         <MDXRemote
           source={post.content}
           options={{
@@ -82,7 +84,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 [
                   rehypePrettyCode,
                   {
-                    theme: "github-dark-default",
+                    theme: {
+                      dark: "github-dark-default",
+                      light: "github-light-default",
+                    },
                     keepBackground: false,
                   },
                 ],

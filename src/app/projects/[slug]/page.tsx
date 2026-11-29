@@ -37,7 +37,7 @@ export default async function ProjectDetailPage({
     <div className="py-14 sm:py-16">
       <Link
         href="/projects"
-        className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-100"
+        className="mb-8 inline-flex items-center gap-1.5 font-mono text-xs text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to projects</span>
@@ -50,11 +50,13 @@ export default async function ProjectDetailPage({
           <span className="font-mono">{project.year}</span>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
           {project.title}
         </h1>
-        <p className="text-base text-zinc-300">{project.tagline}</p>
-        <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+        <p className="text-base text-zinc-700 dark:text-zinc-300">
+          {project.tagline}
+        </p>
+        <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           {project.description}
         </p>
 
@@ -64,7 +66,7 @@ export default async function ProjectDetailPage({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-100 px-3.5 py-2 text-xs font-medium text-zinc-950 transition-colors hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-900 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-50 transition-colors hover:bg-zinc-800 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
             >
               <span>Live Demo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -75,7 +77,7 @@ export default async function ProjectDetailPage({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
             >
               <Github className="h-3.5 w-3.5" />
               <span>Source Code</span>
@@ -84,7 +86,7 @@ export default async function ProjectDetailPage({
         </div>
       </div>
 
-      <div className="mt-10 border-t border-zinc-800/60 pt-8">
+      <div className="mt-10 border-t border-zinc-200/80 pt-8 dark:border-zinc-800/60">
         <h2 className="mb-3 font-mono text-xs uppercase tracking-widest text-zinc-500">
           Technologies
         </h2>

@@ -28,7 +28,8 @@ function PeekingCat() {
       {/* Cat Head & Ears */}
       <path
         d="M8 40V14C8 8 10 4 12 4C15 4 18 10 21 12H35C38 10 41 4 44 4C46 4 48 8 48 14V40H8Z"
-        fill="#f4f4f5"
+        className="fill-zinc-100 stroke-zinc-300 dark:stroke-transparent"
+        strokeWidth="1.2"
       />
       {/* Left Eye */}
       <circle cx="20" cy="27" r="4.8" fill="#6b8e78" />
@@ -61,14 +62,14 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative mt-10 border-t border-zinc-800/60">
+    <footer className="relative mt-10 border-t border-zinc-200/80 dark:border-zinc-800/60">
       <div className="relative mx-auto flex max-w-3xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
         {/* Left: Copyright & Tagline */}
         <div className="space-y-1.5 text-center font-mono text-xs sm:text-left">
-          <p className="text-zinc-300">
+          <p className="text-zinc-700 dark:text-zinc-300">
             © {year} {profile.name}
           </p>
-          <p className="text-zinc-400">
+          <p className="text-zinc-500 dark:text-zinc-400">
             Built with love ♡, music ♫ &amp; coffee ☕
           </p>
         </div>
@@ -84,7 +85,7 @@ export function Footer() {
             href="/"
             aria-label="Home"
             title="Home"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800/90 bg-zinc-900/30 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800/90 dark:bg-zinc-900/30 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
             <Home className="h-4 w-4" />
           </Link>
@@ -95,7 +96,7 @@ export function Footer() {
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800/90 bg-zinc-900/30 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800/90 dark:bg-zinc-900/30 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -106,7 +107,7 @@ export function Footer() {
             rel="noopener noreferrer"
             aria-label="X"
             title="X"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800/90 bg-zinc-900/30 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800/90 dark:bg-zinc-900/30 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
             <XIcon />
           </a>
@@ -117,7 +118,7 @@ export function Footer() {
             rel="noopener noreferrer"
             aria-label="LinkedIn"
             title="LinkedIn"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800/90 bg-zinc-900/30 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800/90 dark:bg-zinc-900/30 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
             <Linkedin className="h-4 w-4" />
           </a>
@@ -130,7 +131,7 @@ export function Footer() {
         onClick={scrollToTop}
         aria-label="Scroll to top"
         title="Back to top"
-        className="absolute right-6 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-600/80 bg-zinc-950/90 text-zinc-200 transition-colors hover:border-zinc-400 hover:text-white lg:flex"
+        className="absolute right-6 top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-300 bg-white/90 text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 lg:flex dark:border-zinc-600/80 dark:bg-zinc-950/90 dark:text-zinc-200 dark:hover:border-zinc-400 dark:hover:text-white"
       >
         <ArrowUp className="h-4 w-4" />
       </button>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/data/profile";
+import { useTheme } from "@/components/ui/ThemeProvider";
 
 const primaryLinks = [
   { label: "Home", href: "/" },
@@ -21,7 +22,7 @@ const moreLinks = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const { isDark, toggleTheme } = useTheme();
   const pathname = usePathname();
   const moreRef = useRef<HTMLDivElement>(null);
 
@@ -68,14 +69,14 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/60 bg-zinc-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-zinc-50/80 backdrop-blur-md dark:border-zinc-800/60 dark:bg-zinc-950/80">
       <nav
         aria-label="Primary Navigation"
         className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6"
       >
         <Link
           href="/"
-          className="font-mono text-base font-bold tracking-tight text-zinc-100 transition-colors hover:text-white"
+          className="font-mono text-base font-bold tracking-tight text-zinc-900 transition-colors hover:text-zinc-950 dark:text-zinc-100 dark:hover:text-white"
         >
           {profile.brand}
         </Link>
@@ -88,8 +89,8 @@ export function Navbar() {
               href={link.href}
               className={`text-sm transition-colors ${
                 pathname === link.href
-                  ? "font-medium text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-100"
+                  ? "font-medium text-zinc-950 dark:text-zinc-100"
+                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
               }`}
             >
               {link.label}
@@ -105,8 +106,8 @@ export function Navbar() {
               aria-haspopup="menu"
               className={`inline-flex items-center gap-1 text-sm transition-colors ${
                 isMoreActive || moreOpen
-                  ? "font-medium text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-100"
+                  ? "font-medium text-zinc-950 dark:text-zinc-100"
+                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
               }`}
             >
               <span>More</span>
@@ -120,7 +121,7 @@ export function Navbar() {
             {moreOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-3 w-44 rounded-xl border border-zinc-800/90 bg-zinc-950/95 p-1.5 shadow-xl backdrop-blur-md"
+                className="absolute right-0 mt-3 w-44 rounded-2xl border border-zinc-200/90 bg-white/90 p-1.5 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/65 dark:shadow-2xl dark:ring-white/5"
               >
                 {moreLinks.map((item) =>
                   item.external ? (
@@ -131,10 +132,10 @@ export function Navbar() {
                       rel="noopener noreferrer"
                       role="menuitem"
                       onClick={() => setMoreOpen(false)}
-                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
+                      className="flex items-center justify-between rounded-xl px-3.5 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
                     </a>
                   ) : (
                     <Link
@@ -142,10 +143,10 @@ export function Navbar() {
                       href={item.href}
                       role="menuitem"
                       onClick={() => setMoreOpen(false)}
-                      className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                      className={`block rounded-xl px-3.5 py-2 text-sm transition-colors ${
                         pathname === item.href
-                          ? "bg-zinc-900 font-medium text-zinc-100"
-                          : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                          ? "bg-zinc-100 font-medium text-zinc-950 dark:bg-white/10 dark:text-white"
+                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
                       }`}
                     >
                       {item.label}
@@ -160,17 +161,17 @@ export function Navbar() {
             <Link
               href="/#contact"
               onClick={handleConnectClick}
-              className="rounded-full border border-zinc-800 bg-zinc-900 px-3.5 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-800"
+              className="rounded-full border border-zinc-200 bg-zinc-100 px-3.5 py-1.5 font-mono text-xs text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
             >
               Connect
             </Link>
 
             <button
               type="button"
-              onClick={() => setIsDark((prev) => !prev)}
-              aria-label="Toggle theme"
-              title="Toggle theme"
-              className="rounded-full border border-zinc-800 bg-zinc-900/70 p-2 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              className="rounded-full border border-zinc-200 bg-zinc-100/80 p-2 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             >
               {isDark ? (
                 <Sun className="h-4 w-4" />
@@ -185,10 +186,10 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
-            onClick={() => setIsDark((prev) => !prev)}
-            aria-label="Toggle theme"
-            title="Toggle theme"
-            className="rounded-md border border-zinc-800 bg-zinc-900/70 p-1.5 text-zinc-400 transition-colors hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            className="rounded-md border border-zinc-200 bg-zinc-100/80 p-1.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             {isDark ? (
               <Sun className="h-4 w-4" />
@@ -201,7 +202,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-100"
+            className="rounded-md p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -210,7 +211,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-zinc-800/60 bg-zinc-950 px-6 py-4 md:hidden">
+        <div className="border-t border-zinc-200/80 bg-zinc-50 px-6 py-4 md:hidden dark:border-zinc-800/60 dark:bg-zinc-950">
           <div className="flex flex-col space-y-3">
             {primaryLinks.map((link) => (
               <Link
@@ -219,15 +220,15 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`text-sm transition-colors ${
                   pathname === link.href
-                    ? "font-medium text-white"
-                    : "text-zinc-300 hover:text-white"
+                    ? "font-medium text-zinc-950 dark:text-white"
+                    : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
 
-            <div className="border-t border-zinc-800/60 pt-3">
+            <div className="border-t border-zinc-200/80 pt-3 dark:border-zinc-800/60">
               <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
                 More
               </p>
@@ -240,10 +241,10 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1 text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                     </a>
                   ) : (
                     <Link
@@ -252,8 +253,8 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`text-sm transition-colors ${
                         pathname === item.href
-                          ? "font-medium text-white"
-                          : "text-zinc-300 hover:text-white"
+                          ? "font-medium text-zinc-950 dark:text-white"
+                          : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
                       }`}
                     >
                       {item.label}
@@ -266,7 +267,7 @@ export function Navbar() {
             <Link
               href="/#contact"
               onClick={handleConnectClick}
-              className="w-fit rounded-full border border-zinc-800 bg-zinc-900 px-3.5 py-1.5 font-mono text-xs text-zinc-200"
+              className="w-fit rounded-full border border-zinc-200 bg-zinc-100 px-3.5 py-1.5 font-mono text-xs text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
             >
               Connect
             </Link>

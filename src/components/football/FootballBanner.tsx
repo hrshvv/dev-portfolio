@@ -153,7 +153,7 @@ export function FootballBanner() {
   return (
     <>
       <div
-        className="group relative h-40 w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-800/80 bg-neutral-950 sm:h-48"
+        className="group relative h-40 w-full cursor-pointer overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 sm:h-48 dark:border-zinc-800/80 dark:bg-neutral-950"
         onClick={openGame}
       >
         {/* Unmount the demo while the modal is open so we only ever run one game loop */}
