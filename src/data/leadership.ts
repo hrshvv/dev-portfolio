@@ -30,8 +30,9 @@ export const leadershipItems: LeadershipItem[] = [
     logo: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1788639511/ChatGPT_Image_Sep_6_2026_01_47_36_AM_kns90i.png",
     website: "https://www.ctcjssun.live/",
     highlights: [
-      "Mentored peers on backend architecture, TypeScript, and system design fundamentals.",
-      "Organized technical workshops and code review sessions for full-stack projects.",
+      "Contributed as a member of the **Design and Creative Team (DCT)** at the **CSE Technical Council (CTC)**, supporting creative and technical initiatives.",
+      "Designed and developed the **official CTC website**, focusing on user interface, functionality, and overall user experience.",
+      "Managed **technical operations during CTC events**, ensuring smooth execution of event technology, digital infrastructure, and technical requirements."
     ],
   },
 ];

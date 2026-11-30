@@ -2,28 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Users } from "lucide-react";
 import { leadershipItems } from "@/data/leadership";
+import { FormattedText } from "@/components/ui/FormattedText";
 
 export const metadata: Metadata = {
   title: "Leadership",
   description: "Leadership roles, mentorship, and community contributions.",
 };
-
-function renderFormattedHighlight(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong
-          key={i}
-          className="font-semibold text-zinc-900 dark:text-zinc-100"
-        >
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    return part;
-  });
-}
 
 export default function LeadershipPage() {
   return (
@@ -87,7 +71,9 @@ export default function LeadershipPage() {
               {item.highlights.map((bullet, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-                  <span>{renderFormattedHighlight(bullet)}</span>
+                  <span>
+                    <FormattedText text={bullet} />
+                  </span>
                 </li>
               ))}
             </ul>

@@ -3,6 +3,8 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
+  logo?: string;
+  website?: string;
   highlights: string[];
   techStack: string[];
 }
@@ -13,11 +15,15 @@ export const experiences: ExperienceItem[] = [
     role: "Software Engineer",
     period: "August 2026 — October 2026",
     location: "Remote",
+    logo: "https://res.cloudinary.com/idhgjmqi/image/upload/v1791466854/central-lens/rxgihqgodtpgkeh1ah7g.png",
+    website: "https://www.centrallens.live",
     highlights: [
-      "Architected and maintained core backend microservices handling high-throughput API traffic with sub-50ms p95 latency.",
-      "Designed PostgreSQL indexing and Redis caching strategies that reduced primary database load by 45%.",
-      "Led end-to-end delivery of customer-facing dashboard features in Next.js and TypeScript.",
+      "Delivered a *client news and video platform*  end to end in about **2 weeks**, covering **requirements, design, development, deployment, and handover**, using **Next.js (React), Tailwind CSS, MongoDB Atlas, and JWT authentication**.",
+      "Built a **public news portal** with **homepage feed, category and article pages, search, Video Shows section, and vertical Shorts feed**, featuring a **responsive custom theme** matching the client's brand.",
+      "Developed a custom **Admin CMS** with a **rich-text article editor, Cloudinary image upload and optimization, category management**, and a **draft/publish workflow** for editors.",
+      "Implemented **SEO (server-side rendering, meta tags, sitemap)**, **newsletter subscription**, and a **full-stack Next.js architecture (API Routes/Server Actions)** with a single deployment, reducing hosting complexity.",
+      "Authored a **Project Initiation Document** and a **Client Handover Guide** covering **editor training, security, and maintenance**; successfully deployed the platform on **Vercel**."
     ],
-    techStack: ["TypeScript", "Node.js", "NestJS", "PostgreSQL", "Redis", "Next.js"],
+    techStack: ["Next.js", "TypeScript", "Node.js", "MongoDB", "Redis", "Tailwind CSS", "JWT", "Cloudinary", "Vercel", "Git"],
   },
 ];
