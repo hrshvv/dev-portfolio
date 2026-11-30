@@ -94,7 +94,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
             viewBox="0 0 32 32"
             aria-hidden="true"
             className={`pointer-events-none absolute -top-1 -right-2 z-10 h-8 w-8 origin-[26px_7px] transition-transform duration-500 ease-out ${
-              isPlaying ? "rotate-16" : "rotate-0"
+              isPlaying ? "rotate-0" : "-rotate-52"
             }`}
             fill="none"
           >
