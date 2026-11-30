@@ -47,12 +47,27 @@ export const profile: Profile = {
     {
       title: "The Less I Know the Better",
       artist: "Tame Impala",
-      src: "/audio/track-1.mp3",
+      src: "/audio/the-less-i-know-the-better.mp3",
     },
     {
-      title: "Midnight City",
-      artist: "M83",
-      src: "/audio/track-2.mp3",
+      title: "End of Beginning",
+      artist: "Djo",
+      src: "/audio/end-of-beginning.mp3",
+    },
+    {
+      title: "Passionfruit",
+      artist: "Drake",
+      src: "/audio/passionfruit.mp3",
+    },
+    {
+      title: "Apocalypse",
+      artist: "Cigarettes After Sex",
+      src: "/audio/apocalypse.mp3",
+    },
+    {
+      title: "Get Lucky",
+      artist: "Daft Punk, Pharrell Williams, Nile Rodgers",
+      src: "/audio/get-lucky.mp3",
     },
   ],
   aboutParagraphs: [

@@ -17,6 +17,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const isPlayingRef = useRef(false);
 
   const currentTrack = tracks[trackIndex] ?? {
     title: "End of Beginning",
@@ -24,30 +25,45 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
   };
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying && currentTrack.src) {
-      audio.play().catch(() => {
-        // Keep visual playback responsive even if audio file isn't present yet
-      });
-    } else {
-      audio.pause();
-    }
-  }, [isPlaying, trackIndex, currentTrack.src]);
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    const audio = audioRef.current;
+    if (!audio || !currentTrack.src) return;
+
+    audio.load();
+    if (isPlayingRef.current) {
+      audio.play().catch(() => {
+        // Keep visual playback responsive even if autoplay is blocked
+      });
+    }
+  }, [trackIndex, currentTrack.src]);
+
+  useEffect(() => {
+    if (!isPlaying || currentTrack.src) return;
 
     const timer = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, currentTrack.src]);
 
   function handleTogglePlay() {
-    setIsPlaying((prev) => !prev);
+    const audio = audioRef.current;
+    const nextPlaying = !isPlaying;
+    setIsPlaying(nextPlaying);
+
+    if (!audio || !currentTrack.src) return;
+
+    if (nextPlaying) {
+      audio.play().catch(() => {
+        // Keep visual playback responsive if browser blocks playback
+      });
+    } else {
+      audio.pause();
+    }
   }
 
   function handleNext() {
@@ -62,8 +78,11 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
         <audio
           ref={audioRef}
           src={currentTrack.src}
+          onTimeUpdate={(e) => {
+            setElapsedSeconds(Math.floor(e.currentTarget.currentTime));
+          }}
           onEnded={handleNext}
-          preload="none"
+          preload="auto"
         />
       )}
 
@@ -75,7 +94,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
             viewBox="0 0 32 32"
             aria-hidden="true"
             className={`pointer-events-none absolute -top-1 -right-2 z-10 h-8 w-8 origin-[26px_7px] transition-transform duration-500 ease-out ${
-              isPlaying ? "rotate-[16deg]" : "rotate-0"
+              isPlaying ? "rotate-16" : "rotate-0"
             }`}
             fill="none"
           >
@@ -181,7 +200,7 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
               <div className="flex items-center gap-3 overflow-hidden">
                 <div
                   aria-hidden="true"
-                  className="hidden h-7 items-center gap-[3px] pl-2.5 sm:flex"
+                  className="hidden h-7 items-center gap-0.75 pl-2.5 sm:flex"
                 >
                   {WAVEFORM_BARS.map((height, idx) => (
                     <span

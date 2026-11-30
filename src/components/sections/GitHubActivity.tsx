@@ -114,7 +114,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
           <div
             role="tooltip"
             style={{ left: tooltip.x, top: tooltip.y }}
-            className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-[calc(100%+8px)] whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-zinc-900 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full mb-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-zinc-900 shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
           >
             <span className="font-semibold">
               {tooltip.day.count === 0
@@ -133,7 +133,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
           className="overflow-x-auto pb-1"
           onMouseLeave={() => setTooltip(null)}
         >
-          <div className="min-w-[650px]">
+          <div className="min-w-162.5">
             {/* Month Labels */}
             <div className="mb-2 flex pl-8">
               {weeks.map((_, idx) => (
@@ -149,7 +149,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
             {/* Weekday Labels + 7-Row Grid */}
             <div className="flex items-stretch gap-2">
               {/* 7-row weekday rail so Mon, Wed, Fri align with rows 1, 3, 5 */}
-              <div className="grid w-6 shrink-0 grid-rows-7 gap-[3px] text-[10px] leading-none text-zinc-500 dark:text-zinc-400">
+              <div className="grid w-6 shrink-0 grid-rows-7 gap-0.75 text-[10px] leading-none text-zinc-500 dark:text-zinc-400">
                 <span />
                 <span className="flex items-center">Mon</span>
                 <span />
@@ -161,7 +161,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
 
               {/* Contribution Squares with Subtle Left Fade */}
               <div
-                className="grid flex-1 grid-flow-col gap-[3px]"
+                className="grid flex-1 grid-flow-col gap-0.75"
                 style={{
                   maskImage:
                     "linear-gradient(to right, transparent 0px, black 22px, black 100%)",
@@ -170,7 +170,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
                 }}
               >
                 {weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                  <div key={wIdx} className="grid grid-rows-7 gap-0.75">
                     {week.map((day) => (
                       <div
                         key={day.date}
@@ -185,7 +185,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
                           handleSquareEnter(day, e.currentTarget)
                         }
                         onBlur={() => setTooltip(null)}
-                        className={`relative h-[10px] w-[10px] cursor-pointer rounded-[2.5px] transition-all duration-150 hover:z-10 hover:scale-125 hover:ring-2 hover:ring-zinc-900/35 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:hover:ring-white/45 ${
+                        className={`relative h-2.5 w-2.5 cursor-pointer rounded-[2.5px] transition-all duration-150 hover:z-10 hover:scale-125 hover:ring-2 hover:ring-zinc-900/35 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:hover:ring-white/45 ${
                           LEVEL_CLASSES[day.level]
                         }`}
                       />
@@ -213,7 +213,7 @@ export function GitHubActivity({ data }: GitHubActivityProps) {
             {([0, 1, 2, 3, 4] as const).map((lvl) => (
               <span
                 key={lvl}
-                className={`h-2.5 w-2.5 rounded-[2px] ${LEVEL_CLASSES[lvl]}`}
+                className={`h-2.5 w-2.5 rounded-xs ${LEVEL_CLASSES[lvl]}`}
               />
             ))}
           </div>
