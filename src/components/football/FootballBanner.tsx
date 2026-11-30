@@ -170,7 +170,7 @@ export function FootballBanner() {
           className="absolute right-3 bottom-3 z-10 flex items-center gap-2 rounded-md border border-white/30 bg-black/75 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur transition-colors hover:bg-white hover:text-black"
           aria-label={`Play football against ${OWNER_NAME}`}
         >
-          Play me
+          Play against me
         </button>
       </div>
 
