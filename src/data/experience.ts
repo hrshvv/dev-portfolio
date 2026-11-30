@@ -18,7 +18,7 @@ export const experiences: ExperienceItem[] = [
     logo: "https://res.cloudinary.com/idhgjmqi/image/upload/v1791466854/central-lens/rxgihqgodtpgkeh1ah7g.png",
     website: "https://www.centrallens.live",
     highlights: [
-      "Delivered a *client news and video platform*  end to end in about **2 weeks**, covering **requirements, design, development, deployment, and handover**, using **Next.js (React), Tailwind CSS, MongoDB Atlas, and JWT authentication**.",
+      "Delivered a *client news and video platform*  end to end in about **2 months**, covering **requirements, design, development, deployment, and handover**, using **Next.js (React), Tailwind CSS, MongoDB Atlas, and JWT authentication**.",
       "Built a **public news portal** with **homepage feed, category and article pages, search, Video Shows section, and vertical Shorts feed**, featuring a **responsive custom theme** matching the client's brand.",
       "Developed a custom **Admin CMS** with a **rich-text article editor, Cloudinary image upload and optimization, category management**, and a **draft/publish workflow** for editors.",
       "Implemented **SEO (server-side rendering, meta tags, sitemap)**, **newsletter subscription**, and a **full-stack Next.js architecture (API Routes/Server Actions)** with a single deployment, reducing hosting complexity.",
