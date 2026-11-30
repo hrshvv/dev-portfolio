@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NEKO_SPEED = 10;
+
+const NEKO_STYLE = {
+  backgroundImage: "url(/images/oneko.gif)",
+  imageRendering: "pixelated" as const,
+};
 
 const SPRITE_SETS: Record<string, [number, number][]> = {
   idle: [[-3, -3]],
@@ -69,6 +74,7 @@ const SPRITE_SETS: Record<string, [number, number][]> = {
 
 export function OnekoCat() {
   const nekoRef = useRef<HTMLDivElement>(null);
+  const [isSleeping, setIsSleeping] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -222,10 +228,11 @@ export function OnekoCat() {
     function onClick() {
       sleepLocked = !sleepLocked;
       sleepFrame = 0;
+      setIsSleeping(sleepLocked);
       if (sleepLocked) {
         setSprite("sleeping", 0);
       } else {
-        idleTime = 2;
+        idleTime = 1;
         setSprite("alert", 0);
       }
     }
@@ -248,12 +255,18 @@ export function OnekoCat() {
   return (
     <div
       ref={nekoRef}
-      aria-hidden="true"
-      className="fixed z-60 hidden h-8 w-8 cursor-pointer md:block"
-      style={{
-        backgroundImage: "url(/images/oneko.gif)",
-        imageRendering: "pixelated",
-      }}
-    />
+      role="button"
+      tabIndex={0}
+      aria-label={isSleeping ? "Wake her up" : "Make her sleep"}
+      className="group fixed z-60 hidden h-8 w-8 cursor-pointer md:block"
+      style={NEKO_STYLE}
+    >
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white/95 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-md backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900/95 dark:text-zinc-200"
+      >
+        {isSleeping ? "Wake her up" : "Make her sleep"}
+      </span>
+    </div>
   );
 }
