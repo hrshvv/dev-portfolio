@@ -23,5 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${profile.siteUrl}/about`,
       lastModified: new Date(),
     },
+    {
+      url: `${profile.siteUrl}/resume`,
+      lastModified: new Date(),
+    },
   ];
 }

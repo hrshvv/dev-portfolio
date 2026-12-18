@@ -17,7 +17,7 @@ const moreLinks = [
   { label: "About", href: "/about", external: false },
   { label: "Certifications", href: "/certifications", external: false },
   { label: "Leadership", href: "/leadership", external: false },
-  { label: "Resume", href: profile.resumeUrl, external: true },
+  { label: "Resume", href: "/resume", external: false },
 ];
 
 export function Navbar() {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -170,15 +171,13 @@ export function Hero() {
 
       {/* Pill Action Buttons */}
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/resume"
           className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-50 transition-colors hover:bg-zinc-800 sm:text-sm dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
         >
           <FileText className="h-3.5 w-3.5" />
           <span>Resume</span>
-        </a>
+        </Link>
 
         <a
           href="#contact"

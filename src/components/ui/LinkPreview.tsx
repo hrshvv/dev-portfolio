@@ -54,7 +54,7 @@ function getPreviewMeta(kind: PreviewKind): { title: string; subtitle: string } 
     case "mail":
       return { title: "Send an email", subtitle: profile.email };
     case "resume":
-      return { title: `${profile.name} — Resume`, subtitle: "resume.pdf" };
+      return { title: `${profile.name} — Resume`, subtitle: "drive.google.com" };
     case "home":
       return { title: `${profile.name} — Portfolio`, subtitle: "/" };
   }

@@ -29,6 +29,8 @@ export interface Profile {
   email: string;
   location: string;
   resumeUrl: string;
+  resumeEmbedUrl: string;
+  resumeDownloadUrl: string;
   siteUrl: string;
   socials: SocialLink[];
 }
@@ -93,7 +95,12 @@ export const profile: Profile = {
   ],
   email: "contach.hv727@gmail.com",
   location: "Noida, India",
-  resumeUrl: "/resume.pdf",
+  resumeUrl:
+    "https://drive.google.com/file/d/1i_JWk6dnKKz2hHB8VRF_72bZCJwFRYcA/view?usp=drive_link",
+  resumeEmbedUrl:
+    "https://drive.google.com/file/d/1i_JWk6dnKKz2hHB8VRF_72bZCJwFRYcA/preview",
+  resumeDownloadUrl:
+    "https://drive.google.com/uc?export=download&id=1i_JWk6dnKKz2hHB8VRF_72bZCJwFRYcA",
   siteUrl: "https://yourname.dev",
   socials: [
     {
