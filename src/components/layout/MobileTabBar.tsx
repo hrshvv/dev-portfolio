@@ -97,7 +97,10 @@ export function MobileTabBar() {
   ];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:hidden">
+    <div
+      data-glisse-refraction="off"
+      className="mobile-tab-bar pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
+    >
       <div className="pointer-events-auto relative inline-flex">
         <TabBar
           aria-label="Mobile Navigation"

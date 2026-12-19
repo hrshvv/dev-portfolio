@@ -112,7 +112,25 @@ code[data-theme] span {
   z-index: 9999;
 }
 
-/* Mobile TabBar embedded Glisse Menu */
+/* Mobile TabBar embedded Glisse Menu & GPU compositing */
+.mobile-tab-bar {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.mobile-tab-bar .lg-glass {
+  --lg-filter: none !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.mobile-tab-bar .lg-tab-lens,
+.mobile-tab-bar .lg-tab-rim,
+.mobile-tab-menu > button {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 .mobile-tab-menu {
   position: absolute !important;
   inset-block: 0;
