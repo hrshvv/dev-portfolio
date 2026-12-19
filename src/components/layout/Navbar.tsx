@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useTheme } from "@/components/ui/ThemeProvider";
 
@@ -21,7 +21,6 @@ const moreLinks = [
 ];
 
 export function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const { isDark, toggleTheme } = useTheme();
   const pathname = usePathname();
@@ -51,7 +50,6 @@ export function Navbar() {
 
   useEffect(() => {
     setMoreOpen(false);
-    setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -64,7 +62,6 @@ export function Navbar() {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMoreOpen(false);
-        setMobileOpen(false);
       }
     }
 
@@ -77,7 +74,6 @@ export function Navbar() {
   }, []);
 
   function handleConnectClick(e: MouseEvent<HTMLAnchorElement>) {
-    setMobileOpen(false);
     setMoreOpen(false);
     if (pathname === "/") {
       e.preventDefault();
@@ -222,82 +218,8 @@ export function Navbar() {
               <Moon className="h-4 w-4" />
             )}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="rounded-md p-1.5 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </nav>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-zinc-200/80 bg-zinc-50 px-6 py-4 md:hidden dark:border-zinc-800/60 dark:bg-zinc-950">
-          <div className="flex flex-col space-y-3">
-            {primaryLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`text-sm transition-colors ${
-                  pathname === link.href
-                    ? "font-medium text-zinc-950 dark:text-white"
-                    : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <div className="border-t border-zinc-200/80 pt-3 dark:border-zinc-800/60">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
-                More
-              </p>
-              <div className="flex flex-col space-y-2.5 pl-1">
-                {moreLinks.map((item) =>
-                  item.external ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className="text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`text-sm transition-colors ${
-                        pathname === item.href
-                          ? "font-medium text-zinc-950 dark:text-white"
-                          : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                )}
-              </div>
-            </div>
-
-            <Link
-              href="/#contact"
-              onClick={handleConnectClick}
-              className="w-fit rounded-full border border-zinc-200 bg-zinc-100 px-3.5 py-1.5 font-mono text-xs text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-            >
-              Connect
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
   );
 }
