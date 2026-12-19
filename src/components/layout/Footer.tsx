@@ -64,6 +64,11 @@ export function Footer() {
 
   return (
     <footer className="relative mt-10 border-t border-zinc-200/80 dark:border-zinc-800/60">
+      {/* Mobile: Peeking Cat sitting on top of the footer border */}
+      <div className="pointer-events-auto absolute -top-12 left-1/2 -translate-x-1/2 sm:hidden">
+        <PeekingCat />
+      </div>
+
       <div className="relative mx-auto flex max-w-3xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row">
         {/* Left: Copyright & Tagline */}
         <div className="space-y-1.5 text-center font-mono text-xs sm:text-left">
@@ -77,8 +82,8 @@ export function Footer() {
 
         {/* Right: Peeking Cat + 4 Rounded-Square Icon Boxes */}
         <div className="relative flex items-center gap-2">
-          {/* Peeking Cat sitting on top of footer border */}
-          <div className="pointer-events-auto absolute -top-22 left-1/2 -translate-x-1/2">
+          {/* Desktop: Peeking Cat sitting above the social icon boxes */}
+          <div className="pointer-events-auto absolute -top-22 left-1/2 hidden -translate-x-1/2 sm:block">
             <PeekingCat />
           </div>
 
