@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Pause, Play, SkipForward } from "lucide-react";
 import type { Track } from "@/data/profile";
 
@@ -72,8 +73,18 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
     setTrackIndex((prev) => (prev + 1) % tracks.length);
   }
 
+  const layoutTransition = {
+    layout: { duration: 0.65, ease: [0.16, 1, 0.3, 1] as const },
+  };
+
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white/80 px-6 py-5 sm:py-6 dark:border-zinc-800/80 dark:bg-zinc-900/20">
+    <motion.div
+      layout
+      transition={layoutTransition}
+      className={`flex justify-between gap-4 overflow-hidden rounded-2xl border border-zinc-200 bg-white/80 px-6 py-5 sm:flex-row sm:items-center sm:py-6 dark:border-zinc-800/80 dark:bg-zinc-900/20 ${
+        isPlaying ? "flex-col items-stretch" : "flex-row items-center"
+      }`}
+    >
       {currentTrack.src && (
         <audio
           ref={audioRef}
@@ -81,13 +92,21 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
           onTimeUpdate={(e) => {
             setElapsedSeconds(Math.floor(e.currentTarget.currentTime));
           }}
-          onEnded={handleNext}
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            setIsPlaying(false);
+            setElapsedSeconds(0);
+          }}
           preload="auto"
         />
       )}
 
       {/* Left: Glossy Vinyl + Tonearm + Track Metadata */}
-      <div className="flex min-w-0 items-center gap-5">
+      <motion.div
+        layout="position"
+        transition={layoutTransition}
+        className="flex min-w-0 items-center gap-5"
+      >
         <div className="relative h-16 w-16 shrink-0">
           {/* Tonearm */}
           <svg
@@ -148,20 +167,32 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
             {currentTrack.artist}
           </p>
         </div>
-      </div>
+      </motion.div>
 
       {/* Right: Smooth Single-Layer Expanding Pill + Next Button */}
-      <div className="flex shrink-0 items-center gap-2.5">
-        <div className="group relative">
+      <motion.div
+        layout
+        transition={layoutTransition}
+        className={`flex items-center gap-2.5 sm:w-auto sm:shrink-0 ${
+          isPlaying ? "w-full" : "shrink-0"
+        }`}
+      >
+        <motion.div
+          layout
+          transition={layoutTransition}
+          className={`group relative ${isPlaying ? "flex-1 sm:flex-initial" : ""}`}
+        >
           {!isPlaying && (
             <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
               Play
             </span>
           )}
 
-          <div
-            className={`flex h-10 items-center overflow-hidden rounded-full bg-[#1db954] pl-1 text-white shadow-sm transition-[padding,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1ed760] ${
-              isPlaying ? "pr-3.5" : "pr-1"
+          <motion.div
+            layout
+            transition={layoutTransition}
+            className={`flex h-10 items-center overflow-hidden rounded-full bg-[#1db954] pl-1 text-white shadow-sm transition-[padding,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1ed760] ${
+              isPlaying ? "w-full pr-3.5 sm:w-auto" : "pr-1"
             }`}
           >
             <button
@@ -191,21 +222,21 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
             </button>
 
             <div
-              className={`grid transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`grid flex-1 transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-initial ${
                 isPlaying
                   ? "grid-cols-[1fr] opacity-100"
                   : "grid-cols-[0fr] opacity-0"
               }`}
             >
-              <div className="flex items-center gap-3 overflow-hidden">
+              <div className="flex items-center justify-between gap-2.5 overflow-hidden sm:justify-start sm:gap-3">
                 <div
                   aria-hidden="true"
-                  className="hidden h-7 items-center gap-0.75 pl-2.5 sm:flex"
+                  className="flex h-7 flex-1 items-center justify-evenly gap-0.5 pl-2 sm:flex-initial sm:justify-start sm:gap-0.75 sm:pl-2.5"
                 >
                   {WAVEFORM_BARS.map((height, idx) => (
                     <span
                       key={idx}
-                      className="w-[2.5px] animate-pulse rounded-full bg-white/95"
+                      className="w-[2.5px] shrink-0 animate-pulse rounded-full bg-white/95"
                       style={{
                         height: `${height}px`,
                         animationDelay: `${(idx % 5) * 120}ms`,
@@ -215,24 +246,26 @@ export function MusicPlayer({ tracks }: MusicPlayerProps) {
                   ))}
                 </div>
 
-                <span className="min-w-[2ch] pl-2 font-mono text-xs font-semibold tabular-nums sm:pl-0">
+                <span className="min-w-[2ch] shrink-0 font-mono text-xs font-semibold tabular-nums">
                   {elapsedSeconds}s
                 </span>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <button
+        <motion.button
+          layout="position"
+          transition={layoutTransition}
           type="button"
           onClick={handleNext}
           aria-label="Next track"
           title="Next track"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition-colors duration-200 hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-700 transition-colors duration-200 hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-white"
         >
           <SkipForward className="h-4 w-4" />
-        </button>
-      </div>
-    </div>
+        </motion.button>
+      </motion.div>
+    </motion.div>
   );
 }
