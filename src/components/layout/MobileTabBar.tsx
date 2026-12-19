@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -56,9 +57,20 @@ function getActiveTab(pathname: string): string | null {
 }
 
 export function MobileTabBar() {
+  const [isMobile, setIsMobile] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const activeTab = getActiveTab(pathname);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  if (!isMobile) return null;
 
   const menuItems: MenuEntry[] = [
     {
@@ -98,7 +110,7 @@ export function MobileTabBar() {
           items={menuItems}
           align="end"
           icon={<Ellipsis className="h-5 w-5" />}
-          className="!absolute inset-y-0 right-0 z-10 w-1/4 [&>button]:!h-full [&>button]:!w-full [&>button]:opacity-0"
+          className="mobile-tab-menu"
         />
       </div>
     </div>

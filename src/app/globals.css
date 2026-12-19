@@ -111,3 +111,32 @@ code[data-theme] span {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* Mobile TabBar embedded Glisse Menu */
+.mobile-tab-menu {
+  position: absolute !important;
+  inset-block: 0;
+  right: 0;
+  z-index: 10;
+  width: 25%;
+}
+
+.mobile-tab-menu > button {
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+}
+
+.mobile-tab-menu .lg-menu-card {
+  width: 230px !important;
+  font-size: 15px !important;
+}
+
+.mobile-tab-menu .lg-menu-card[data-side="top"] {
+  bottom: calc(100% + 0.5rem) !important;
+}
+
+.mobile-tab-menu .lg-menu-item {
+  min-height: 38px !important;
+  padding: 0.5rem 0.875rem !important;
+}
