@@ -43,7 +43,7 @@ export const profile: Profile = {
   availability: "Open to opportunities",
   headline: "I build reliable systems from 0→1 and scale them from 1→100.",
   tagline:
-    "Software Engineer focused on building reliable backend systems and full-stack applications. Passionate about backend engineering, system design, and building things that work well under the hood and look good on the surface.",
+    "Software Developer focused on building scalable full-stack applications and AI-powered solutions. Passionate about backend engineering, system design, and creating products that solve real-world problems through clean code and thoughtful engineering.",
   bannerLines: ["GRIND", "GRIND", "GRIND"],
   favoriteTracks: [
     {
