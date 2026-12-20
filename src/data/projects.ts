@@ -38,7 +38,7 @@ export const projects: Project[] = [
     ],
     techStack: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Vector Search"],
     githubUrl: "https://github.com/hrshvv/shopify-landing",
-    liveUrl: "https://retriev.example.com",
+    liveUrl: "https://shopify-landing-indol.vercel.app/",
     featured: true,
     year: "2026",
   },
