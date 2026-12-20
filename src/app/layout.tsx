@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { OnekoCat } from "@/components/ui/OnekoCat";
 import { Preloader } from "@/components/ui/Preloader";
 import { SoundEffects } from "@/components/ui/SoundEffects";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -93,6 +94,7 @@ export default function RootLayout({
           <Footer />
           <MobileTabBar />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
