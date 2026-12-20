@@ -74,10 +74,37 @@ function VerifiedBadge() {
   );
 }
 
+const LANYARD_SEEN_KEY = "hrsh_lanyard_seen";
+
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const [lanyardOpen, setLanyardOpen] = useState(false);
+  const [hasSeenLanyard, setHasSeenLanyard] = useState(true);
   const [timeString, setTimeString] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(LANYARD_SEEN_KEY) !== "1") {
+        setHasSeenLanyard(false);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const openLanyard = () => {
+    setLanyardOpen(true);
+    if (!hasSeenLanyard) {
+      setHasSeenLanyard(true);
+      try {
+        window.localStorage.setItem(LANYARD_SEEN_KEY, "1");
+      } catch {
+        // Ignore storage access errors
+      }
+    }
+  };
+
+  const attractClick = !hasSeenLanyard && !shouldReduceMotion;
 
   useEffect(() => {
     const updateClock = () => {
@@ -117,10 +144,14 @@ export function Hero() {
           <div className="relative -mt-12 shrink-0 sm:-mt-14">
             <button
               type="button"
-              onClick={() => setLanyardOpen(true)}
+              onClick={openLanyard}
               aria-label="Open 3D developer ID card"
               title="Open 3D developer ID card"
-              className="group relative flex h-24 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg ring-2 ring-transparent transition-all duration-200 hover:scale-[1.03] hover:rotate-2 hover:ring-emerald-500/40 active:scale-95 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900"
+              className={`group relative flex h-24 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg ring-2 transition-all duration-300 hover:scale-[1.03] hover:rotate-2 hover:ring-emerald-500/40 active:scale-95 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900 ${
+                attractClick
+                  ? "ring-emerald-500/45 shadow-[0_0_20px_-4px_rgba(16,185,129,0.45)]"
+                  : "ring-transparent"
+              }`}
             >
               {profile.avatarUrl ? (
                 <img
@@ -138,11 +169,13 @@ export function Hero() {
             {/* Corner ID badge (visible on all screen sizes) */}
             <button
               type="button"
-              onClick={() => setLanyardOpen(true)}
+              onClick={openLanyard}
               aria-label="Open 3D ID card"
               className="absolute right-0 bottom-0 flex cursor-pointer items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-700 shadow-sm transition-transform hover:scale-105 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
             >
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              {attractClick && (
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              )}
               <IdCard className="h-3 w-3 text-emerald-500" />
               <span>ID</span>
             </button>
@@ -151,7 +184,7 @@ export function Hero() {
           {/* Curved Arrow + clickable "3D dev pass" hint (desktop/tablet) */}
           <button
             type="button"
-            onClick={() => setLanyardOpen(true)}
+            onClick={openLanyard}
             className="group mb-2 hidden cursor-pointer items-center gap-1.5 whitespace-nowrap text-zinc-500 transition-colors hover:text-zinc-900 sm:flex dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             <svg
