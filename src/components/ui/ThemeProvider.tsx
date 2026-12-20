@@ -9,6 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import { flushSync } from "react-dom";
+import { playLightOffSound, playLightOnSound } from "@/lib/sfx";
 
 type Theme = "dark" | "light";
 
@@ -60,6 +61,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = useCallback(
     (event?: MouseEvent<HTMLElement>) => {
       const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+      if (nextTheme === "light") {
+        playLightOnSound();
+      } else {
+        playLightOffSound();
+      }
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;

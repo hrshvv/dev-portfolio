@@ -9,6 +9,7 @@ import { PageViewTracker } from "@/components/ui/PageViewTracker";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { OnekoCat } from "@/components/ui/OnekoCat";
 import { Preloader } from "@/components/ui/Preloader";
+import { SoundEffects } from "@/components/ui/SoundEffects";
 import "./globals.css";
 
 const inter = Inter({
@@ -77,6 +78,7 @@ export default function RootLayout({
       <body className="relative flex min-h-screen flex-col pb-24 text-zinc-900 antialiased md:pb-0 dark:text-zinc-50">
         <ThemeProvider>
           <Preloader />
+          <SoundEffects />
           <SmoothScroll />
           <PageViewTracker />
           <OnekoCat />

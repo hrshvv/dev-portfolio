@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ChevronDown, Moon, Sun } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Award, ChevronDown, FileText, Moon, Sun, User, Users } from "lucide-react";
+import { Menu, type MenuEntry } from "glisse";
 import { profile } from "@/data/profile";
 import { useTheme } from "@/components/ui/ThemeProvider";
 
@@ -13,68 +14,49 @@ const primaryLinks = [
   { label: "Experience", href: "/experience" },
 ];
 
-const moreLinks = [
-  { label: "About", href: "/about", external: false },
-  { label: "Certifications", href: "/certifications", external: false },
-  { label: "Leadership", href: "/leadership", external: false },
-  { label: "Resume", href: "/resume", external: false },
-];
-
 export function Navbar() {
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const { isDark, toggleTheme } = useTheme();
   const pathname = usePathname();
-  const moreRef = useRef<HTMLDivElement>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  function openMore() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
-    setMoreOpen(true);
-  }
-
-  function scheduleCloseMore() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-    }
-    closeTimerRef.current = setTimeout(() => {
-      setMoreOpen(false);
-    }, 120);
-  }
-
-  const isMoreActive = moreLinks.some(
-    (item) => !item.external && pathname === item.href
-  );
+  const router = useRouter();
 
   useEffect(() => {
-    setMoreOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    function handleClickOutside(e: globalThis.MouseEvent) {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
-        setMoreOpen(false);
-      }
-    }
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setMoreOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
+  const isMoreActive = ["/about", "/certifications", "/leadership", "/resume"].includes(
+    pathname
+  );
+
+  const moreMenuItems: MenuEntry[] = [
+    {
+      label: "About",
+      icon: <User className="h-4 w-4" />,
+      onSelect: () => router.push("/about"),
+    },
+    {
+      label: "Certifications",
+      icon: <Award className="h-4 w-4" />,
+      onSelect: () => router.push("/certifications"),
+    },
+    {
+      label: "Leadership",
+      icon: <Users className="h-4 w-4" />,
+      onSelect: () => router.push("/leadership"),
+    },
+    "separator",
+    {
+      label: "Resume",
+      icon: <FileText className="h-4 w-4" />,
+      onSelect: () => router.push("/resume"),
+    },
+  ];
+
   function handleConnectClick(e: MouseEvent<HTMLAnchorElement>) {
-    setMoreOpen(false);
     if (pathname === "/") {
       e.preventDefault();
       document
@@ -112,71 +94,26 @@ export function Navbar() {
             </Link>
           ))}
 
-          {/* More Dropdown */}
-          <div
-            ref={moreRef}
-            className="relative"
-            onMouseEnter={openMore}
-            onMouseLeave={scheduleCloseMore}
-          >
-            <button
-              type="button"
-              onClick={() => setMoreOpen((prev) => !prev)}
-              aria-expanded={moreOpen}
-              aria-haspopup="menu"
-              className={`inline-flex items-center gap-1 text-sm transition-colors ${
-                isMoreActive || moreOpen
-                  ? "font-medium text-zinc-950 dark:text-zinc-100"
-                  : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-              }`}
+          {/* Glisse More Menu */}
+          {isDesktop && (
+            <div
+              data-glisse-refraction="off"
+              data-active={isMoreActive ? "true" : undefined}
+              className="navbar-glisse-menu inline-flex items-center"
             >
-              <span>More</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  moreOpen ? "rotate-180" : ""
-                }`}
+              <Menu
+                aria-label="More navigation"
+                items={moreMenuItems}
+                align="end"
+                icon={
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <span>More</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </span>
+                }
               />
-            </button>
-
-            {moreOpen && (
-              <div className="absolute right-0 top-full pt-3">
-                <div
-                  role="menu"
-                  className="w-44 rounded-2xl border border-zinc-200/90 bg-white/90 p-1.5 shadow-xl ring-1 ring-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/65 dark:shadow-2xl dark:ring-white/5"
-                >
-                  {moreLinks.map((item) =>
-                    item.external ? (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        role="menuitem"
-                        onClick={() => setMoreOpen(false)}
-                        className="block rounded-xl px-3.5 py-2 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        role="menuitem"
-                        onClick={() => setMoreOpen(false)}
-                        className={`block rounded-xl px-3.5 py-2 text-sm transition-colors ${
-                          pathname === item.href
-                            ? "bg-zinc-100 font-medium text-zinc-950 dark:bg-white/10 dark:text-white"
-                            : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <div className="flex items-center gap-2.5">
             <Link
@@ -190,6 +127,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
+              data-sfx="theme"
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
               title={isDark ? "Switch to light theme" : "Switch to dark theme"}
               className="rounded-full border border-zinc-200 bg-zinc-100/80 p-2 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
@@ -208,6 +146,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
+            data-sfx="theme"
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
             title={isDark ? "Switch to light theme" : "Switch to dark theme"}
             className="rounded-md border border-zinc-200 bg-zinc-100/80 p-1.5 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-200 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"

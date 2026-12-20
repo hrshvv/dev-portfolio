@@ -158,3 +158,62 @@ code[data-theme] span {
   min-height: 38px !important;
   padding: 0.5rem 0.875rem !important;
 }
+
+/* Desktop Navbar Glisse Menu */
+.navbar-glisse-menu .lg-glass {
+  --lg-filter: none !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.navbar-glisse-menu .lg-menu > button {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  color: var(--text-secondary) !important;
+  transition: color 150ms ease !important;
+}
+
+.navbar-glisse-menu .lg-menu > button:hover,
+.navbar-glisse-menu .lg-menu > button[aria-expanded="true"],
+.navbar-glisse-menu[data-active="true"] .lg-menu > button {
+  color: var(--text-primary) !important;
+  background-color: transparent !important;
+}
+
+.navbar-glisse-menu[data-active="true"] .lg-menu > button,
+.navbar-glisse-menu .lg-menu > button[aria-expanded="true"] {
+  font-weight: 500 !important;
+}
+
+.navbar-glisse-menu .lg-menu > button svg {
+  transition: transform 200ms ease;
+}
+
+.navbar-glisse-menu .lg-menu > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.navbar-glisse-menu .lg-menu-card {
+  width: 230px !important;
+  font-size: 15px !important;
+}
+
+.navbar-glisse-menu .lg-menu-card:not([data-phase="ahead"]) {
+  top: calc(100% + 1.75rem) !important;
+}
+
+.navbar-glisse-menu .lg-menu-item {
+  min-height: 38px !important;
+  padding: 0.5rem 0.875rem !important;
+}
