@@ -113,15 +113,29 @@ export function Hero() {
             aria-label="Toggle avatar style"
             className="group relative -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg transition-transform hover:scale-[1.02] active:scale-95 sm:-mt-14 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900"
           >
-            <div
-              className={`flex h-full w-full items-center justify-center font-mono text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
-                avatarAlt
-                  ? "bg-linear-to-br from-emerald-500/20 via-zinc-100 to-sky-500/20 text-emerald-700 dark:via-zinc-900 dark:text-emerald-300"
-                  : "bg-linear-to-br from-zinc-200 via-zinc-100 to-white text-zinc-900 dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-100"
-              }`}
-            >
-              {avatarAlt ? "</>" : initials}
-            </div>
+            {avatarAlt ? (
+              profile.avatarAltUrl ? (
+                <img
+                  src={profile.avatarAltUrl}
+                  alt={profile.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-emerald-500/20 via-zinc-100 to-sky-500/20 font-mono text-2xl font-bold tracking-tight text-emerald-700 transition-colors sm:text-3xl dark:via-zinc-900 dark:text-emerald-300">
+                  &lt;/&gt;
+                </div>
+              )
+            ) : profile.avatarUrl ? (
+              <img
+                src={profile.avatarUrl}
+                alt={profile.name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-zinc-200 via-zinc-100 to-white font-mono text-2xl font-bold tracking-tight text-zinc-900 transition-colors sm:text-3xl dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-100">
+                {initials}
+              </div>
+            )}
           </button>
 
           {/* Curved Arrow + "click me!" */}

@@ -14,6 +14,8 @@ export interface Track {
 export interface Profile {
   name: string;
   brand: string;
+  avatarUrl?: string;
+  avatarAltUrl?: string;
   githubUsername: string;
   role: string;
   availability: string;
@@ -38,6 +40,9 @@ export interface Profile {
 export const profile: Profile = {
   name: "Harsh Verma",
   brand: "hrsh",
+  avatarUrl:
+    "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797785457/Nighttime_Portrait_with_Warm_Bokeh_Lights_begfqg.png",
+  avatarAltUrl: "",
   githubUsername: "hrshvv",
   role: "Full Stack Developer",
   availability: "Open to opportunities",
