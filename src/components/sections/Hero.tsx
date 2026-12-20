@@ -8,6 +8,7 @@ import {
   ArrowRight,
   FileText,
   Github,
+  IdCard,
   Linkedin,
   Mail,
   MapPin,
@@ -30,6 +31,12 @@ const FootballBanner = dynamic(
       />
     ),
   }
+);
+
+const LanyardOverlay = dynamic(
+  () =>
+    import("@/components/ui/LanyardOverlay").then((mod) => mod.LanyardOverlay),
+  { ssr: false }
 );
 
 function SocialIcon({ icon }: { icon: SocialLink["icon"] }) {
@@ -69,7 +76,7 @@ function VerifiedBadge() {
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const [avatarAlt, setAvatarAlt] = useState(false);
+  const [lanyardOpen, setLanyardOpen] = useState(false);
   const [timeString, setTimeString] = useState<string>("");
 
   useEffect(() => {
@@ -106,43 +113,50 @@ export function Hero() {
 
       {/* Avatar Row + Live Clock */}
       <div className="relative z-10 flex items-end justify-between px-1">
-        <div className="flex items-end gap-3">
-          <button
-            type="button"
-            onClick={() => setAvatarAlt((prev) => !prev)}
-            aria-label="Toggle avatar style"
-            className="group relative -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg transition-transform hover:scale-[1.02] active:scale-95 sm:-mt-14 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900"
-          >
-            {avatarAlt ? (
-              profile.avatarAltUrl ? (
+        <div className="flex items-end gap-2.5 sm:gap-3">
+          <div className="relative -mt-12 shrink-0 sm:-mt-14">
+            <button
+              type="button"
+              onClick={() => setLanyardOpen(true)}
+              aria-label="Open 3D developer ID card"
+              title="Open 3D developer ID card"
+              className="group relative flex h-24 w-24 cursor-pointer items-center justify-center overflow-hidden rounded-full border-4 border-zinc-50 bg-zinc-100 shadow-lg ring-2 ring-transparent transition-all duration-200 hover:scale-[1.03] hover:rotate-2 hover:ring-emerald-500/40 active:scale-95 sm:h-28 sm:w-28 dark:border-zinc-950 dark:bg-zinc-900"
+            >
+              {profile.avatarUrl ? (
                 <img
-                  src={profile.avatarAltUrl}
+                  src={profile.avatarUrl}
                   alt={profile.name}
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-emerald-500/20 via-zinc-100 to-sky-500/20 font-mono text-2xl font-bold tracking-tight text-emerald-700 transition-colors sm:text-3xl dark:via-zinc-900 dark:text-emerald-300">
-                  &lt;/&gt;
+                <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-zinc-200 via-zinc-100 to-white font-mono text-2xl font-bold tracking-tight text-zinc-900 transition-colors sm:text-3xl dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-100">
+                  {initials}
                 </div>
-              )
-            ) : profile.avatarUrl ? (
-              <img
-                src={profile.avatarUrl}
-                alt={profile.name}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-zinc-200 via-zinc-100 to-white font-mono text-2xl font-bold tracking-tight text-zinc-900 transition-colors sm:text-3xl dark:from-zinc-800 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-100">
-                {initials}
-              </div>
-            )}
-          </button>
+              )}
+            </button>
 
-          {/* Curved Arrow + "click me!" */}
-          <div className="mb-2 hidden items-center gap-1.5 text-zinc-400 sm:flex dark:text-zinc-500">
+            {/* Corner ID badge (visible on all screen sizes) */}
+            <button
+              type="button"
+              onClick={() => setLanyardOpen(true)}
+              aria-label="Open 3D ID card"
+              className="absolute right-0 bottom-0 flex cursor-pointer items-center gap-1 rounded-full border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-700 shadow-sm transition-transform hover:scale-105 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+            >
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              <IdCard className="h-3 w-3 text-emerald-500" />
+              <span>ID</span>
+            </button>
+          </div>
+
+          {/* Curved Arrow + clickable "3D dev pass" hint (desktop/tablet) */}
+          <button
+            type="button"
+            onClick={() => setLanyardOpen(true)}
+            className="group mb-2 hidden cursor-pointer items-center gap-1.5 whitespace-nowrap text-zinc-500 transition-colors hover:text-zinc-900 sm:flex dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
             <svg
               viewBox="0 0 36 20"
-              className="h-4 w-7 text-zinc-400 dark:text-zinc-500"
+              className="h-4 w-7 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:-translate-x-0.5 dark:text-zinc-500"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.4"
@@ -152,16 +166,16 @@ export function Hero() {
               <path d="M34 14C24 14 14 12 4 6" />
               <path d="M9 4L3 6l3 5" />
             </svg>
-            <span className="font-mono text-[11px] italic text-zinc-500 dark:text-zinc-400">
-              {avatarAlt ? "nice!" : "click me!"}
+            <span className="whitespace-nowrap rounded-full border border-zinc-200/80 bg-zinc-100/80 px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight text-zinc-600 transition-colors group-hover:border-emerald-500/40 group-hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:group-hover:text-zinc-100">
+              3D dev pass
             </span>
-          </div>
+          </button>
         </div>
 
         {/* Live Local Time */}
-        <div className="mb-2 flex flex-col items-end gap-1">
-          <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
-            <MapPin className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+        <div className="mb-2 flex shrink-0 flex-col items-end gap-1">
+          <div className="flex items-center gap-1.5 whitespace-nowrap font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
             <span>{timeString || "--:--:--"}</span>
             <span className="text-zinc-400 dark:text-zinc-600">·</span>
             <span className="text-zinc-500">local time</span>
@@ -254,6 +268,11 @@ export function Hero() {
           </a>
         </LinkPreview>
       </div>
+
+      <LanyardOverlay
+        open={lanyardOpen}
+        onClose={() => setLanyardOpen(false)}
+      />
     </motion.section>
   );
 }
