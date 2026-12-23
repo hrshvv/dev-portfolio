@@ -106,7 +106,7 @@ export const profile: Profile = {
     "https://drive.google.com/file/d/1i_JWk6dnKKz2hHB8VRF_72bZCJwFRYcA/preview",
   resumeDownloadUrl:
     "https://drive.google.com/uc?export=download&id=1i_JWk6dnKKz2hHB8VRF_72bZCJwFRYcA",
-  siteUrl: "https://yourname.dev",
+  siteUrl: "https://harshverma.tech",
   socials: [
     {
       label: "GitHub",
