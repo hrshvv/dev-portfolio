@@ -20,16 +20,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "StackStore",
-    slug: "stackstore",
+    title: "MakeMyShop",
+    slug: "makemyshop",
     category: "Product-based project",
     status: "Under Development",
     statusColor: "amber",
-    image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797646642/Stackstore_Shopify_Storefront_Dashboard_jzfsri.png",
+    image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1798183485/MakeMyShop_React_Storefront_Landing_Page_co3om3.png",
     hoverImage: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797647542/download_v8z3ej.jpg",
-    tagline: "E-commerce platform for gadgets and tech accessories",
+    tagline: "Convert Shopify storefront into React components using JSON.",
     description:
-      "StockStore turns your existing Shopify storefront into React components using JSON, so you can build and customise your store without rebuilding it from scratch.",
+      "MakeMyShop turns your existing Shopify storefront into React components using JSON, so you can build and customise your store without rebuilding it from scratch.",
     highlights: [
       "Shopify to React: convert a storefront into reusable React components.",
       "JSON-driven: define layout and content in JSON, with no code changes needed.",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     statusColor: "emerald",
     image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797646641/GitShare__Temporary_Repository_Sharing_djydic.png",
     hoverImage: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797647542/download_v8z3ej.jpg",
-    tagline: "Enterprise document management & workflow engine",
+    tagline: "Share GitHub repositories for a limited time.",
     description:
       "GitSession lets you share your GitHub repos with anyone for a limited time. Instead of adding collaborators or making a private repo public, you give someone temporary access, and it ends when the time is up.",
     highlights: [
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     status: "Completed",
     image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797646642/SessionStory_Dark_Analytics_Hero_yxu3el.png",
     hoverImage: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797647542/download_v8z3ej.jpg",
-    tagline: "Personal finance & budget analytics tracker",
+    tagline: "AI-powered developer monitoring & debugging platform",
     description:
       "SessionStory is an AI-powered developer monitoring and debugging platform that helps developers understand real user experiences by tracking user interactions, capturing errors, and identifying bugs. It uses AI to simplify debugging while prioritizing user privacy through automatic PII masking.",
     highlights: [
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     status: "Completed",
     image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797646643/EDC_Think_Big_Hero_Banner_ndpe1n.png",
     hoverImage: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797647542/download_v8z3ej.jpg",
-    tagline: "Official website for EDC JSS UNI",
+    tagline: "Official website for EDC JSSUNI",
     description:
       "A full-stack digital platform for EDC JSSUN, combining an official organizational website with an event management portal. Successfully hosted 10+ events and facilitated 1,500+ student registrations through the platform.",
     highlights: [
@@ -150,7 +150,7 @@ export const projects: Project[] = [
     status: "Under Development",
     image: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797646641/Apex_Tip_Cyber_Tech_Landing_Page_e1im1s.png",
     hoverImage: "https://res.cloudinary.com/dh8cqlngr/image/upload/v1797647542/download_v8z3ej.jpg",
-    tagline: "NLP-based article classification pipeline",
+    tagline: "Full-stack live-streamer tipping platform with AI text-to-speech.",
     description:
       "Apex-Tip is a full-stack live-streamer tipping platform where fans pay through customisable tip pages and creators get instant on-stream alerts with text-to-speech. Built with React, Next.js, Node/Express, MongoDB, and PostgreSQL.",
     highlights: [
